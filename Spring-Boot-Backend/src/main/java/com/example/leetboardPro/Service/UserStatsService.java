@@ -2,6 +2,8 @@ package com.example.leetboardPro.Service;
 import com.example.leetboardPro.DTO.UserStatsDTO;
 import com.example.leetboardPro.Mapper.UserStatsMapper;
 import com.example.leetboardPro.Model.UserStats;
+import com.example.leetboardPro.Model.Users;
+import com.example.leetboardPro.Repository.UserRepo;
 import com.example.leetboardPro.Repository.UserStatsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,6 +16,9 @@ import static com.example.leetboardPro.Mapper.UserStatsMapper.toUserStatsDto;
 public class UserStatsService {
     @Autowired
     private UserStatsRepository userStatsRepository;
+
+    @Autowired
+    private UserRepo userRepo;
     public List<UserStatsDTO> getAllStats(){
         return userStatsRepository.findAll()
                 .stream()
@@ -40,5 +45,25 @@ public class UserStatsService {
                 .stream()
                 .map(UserStatsMapper::toUserStatsDto)
                 .toList();
+    }
+
+    public UserStatsDTO updateSemester(Users currentUser, Integer semester) {
+        Users user = userRepo.findById(currentUser.getId()).orElse(null);
+        if (user == null) {
+            return null;
+        }
+        user.setSemester(semester);
+        userRepo.save(user);
+        return getUserStats(user.getId());
+    }
+
+    public UserStatsDTO updateCourse(Users currentUser, String course) {
+        Users user = userRepo.findById(currentUser.getId()).orElse(null);
+        if (user == null) {
+            return null;
+        }
+        user.setCourse(course.trim());
+        userRepo.save(user);
+        return getUserStats(user.getId());
     }
 }

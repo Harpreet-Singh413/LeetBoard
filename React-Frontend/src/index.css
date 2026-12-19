@@ -271,6 +271,118 @@ button {
 .detail-content {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.btn-edit-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-edit-inline:hover {
+  background: var(--bg-muted);
+  color: var(--accent-primary);
+}
+
+.semester-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.semester-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.semester-edit-input {
+  width: 76px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.course-edit-input {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  max-width: 180px;
+}
+
+.semester-edit-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+}
+
+.semester-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-inline-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+}
+
+.btn-inline-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-save-inline {
+  background: var(--accent-tertiary);
+  border-color: var(--accent-tertiary);
+  color: #ffffff;
+}
+
+.btn-save-inline:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-cancel-inline {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.btn-cancel-inline:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.inline-error {
+  font-size: 0.78rem;
+  color: var(--hard);
 }
 
 .detail-label {
