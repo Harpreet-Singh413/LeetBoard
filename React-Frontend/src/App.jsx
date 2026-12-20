@@ -6,12 +6,13 @@ import DashboardPage from './Pages/DashboardPage';
 import LeaderboardPage from './Pages/LeaderboardPage';
 import ProfilePage from './Pages/ProfilePage';
 import Navbar from './Components/Navbar';
+import { isMockMode } from './api/api';
 import './App.css';
 
 // Route guard for authenticated users
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem('token');
-  if (!token) {
+  if (!token && !isMockMode) {
     return <Navigate to="/" replace />;
   }
   return children;
@@ -20,7 +21,7 @@ function ProtectedRoute({ children }) {
 // Redirect if already authenticated
 function AuthRedirectRoute({ children }) {
   const token = localStorage.getItem('token');
-  if (token) {
+  if (token || isMockMode) {
     return <Navigate to="/dashboard" replace />;
   }
   return children;

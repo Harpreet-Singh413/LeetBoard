@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { User, Mail, GraduationCap, Calendar, CheckCircle2, Loader2, AlertCircle, RefreshCw, Pencil, Check, X } from 'lucide-react';
 import api from '../api/api';
 import StatCard from '../Components/StatCard';
+import DifficultyPieChart from '../Components/DifficultyPieChart';
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState(null);
@@ -341,22 +342,12 @@ export default function ProfilePage() {
               color="#ef4743"
             />
             <div className="total-stats-card glass-card">
-              <div className="total-label">Total Solved</div>
-              <div className="total-value">{totalCount}</div>
-              <div className="total-progress-bar">
-                <div
-                  className="progress-segment easy"
-                  style={{ width: `${(easyCount / totalCount) * 100}%` }}
-                />
-                <div
-                  className="progress-segment medium"
-                  style={{ width: `${(mediumCount / totalCount) * 100}%` }}
-                />
-                <div
-                  className="progress-segment hard"
-                  style={{ width: `${(hardCount / totalCount) * 100}%` }}
-                />
-              </div>
+              <DifficultyPieChart
+                easyCount={easyCount}
+                mediumCount={mediumCount}
+                hardCount={hardCount}
+                totalCount={totalCount}
+              />
             </div>
           </div>
         </div>
